@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B0D12">
+  <title>Universal Downloader</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">U</span><span>Universal <b>Downloader</b></span></a>
+      <span class="status-pill"><i></i> Sistema listo</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> DESCARGAS DIRECTAS · SIMPLES · SEGURAS</div>
+      <h1>Tu enlace.<br><span>Tu archivo.</span></h1>
+      <p class="subtitle">Analiza enlaces públicos y descarga los archivos que el servidor ofrece realmente.</p>
+      <form id="analyze-form" class="url-form">
+        <span class="link-icon">↗</span>
+        <input id="url-input" type="url" placeholder="Pega tu enlace aquí..." autocomplete="url" required>
+        <button id="analyze-btn" type="submit"><span>Analizar enlace</span><b>→</b></button>
+      </form>
+      <p class="microcopy">Solo enlaces HTTP/HTTPS públicos. No se evaden DRM ni restricciones de acceso.</p>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="section-heading"><div><span class="eyebrow">ANÁLISIS COMPLETADO</span><h2>Recurso detectado</h2></div><span class="detected-tag">● Disponible</span></div>
+      <div class="file-card">
+        <div class="file-icon" id="file-icon">▧</div>
+        <div class="file-main"><strong id="file-name">archivo</strong><span id="file-meta">Tipo · tamaño</span><small id="file-host"></small></div>
+        <div class="file-size" id="file-size">--</div>
+      </div>
+      <div class="format-panel">
+        <div class="format-title"><div><span class="eyebrow">OPCIONES REALES</span><h3>Formato de salida</h3></div><span class="format-hint">Sin conversiones ficticias</span></div>
+        <div id="format-options" class="format-options"></div>
+        <button id="download-btn" class="download-button" disabled>Descargar archivo <span>↓</span></button>
+      </div>
+    </section>
+
+    <section id="transfer" class="transfer hidden" aria-live="polite">
+      <div class="transfer-head"><div><span class="eyebrow">TRANSFERENCIA</span><h3 id="transfer-title">Preparando descarga</h3></div><strong id="progress-label">0%</strong></div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <p id="transfer-message">Conectando con el servidor...</p>
+      <button id="cancel-btn" class="text-button">Cancelar descarga</button>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section class="history-section">
+      <div class="section-heading"><div><span class="eyebrow">EN ESTE DISPOSITIVO</span><h2>Actividad reciente</h2></div><button id="clear-history" class="text-button">Limpiar</button></div>
+      <div id="history" class="history-list"><div class="empty-history">Tus descargas completadas aparecerán aquí.</div></div>
+    </section>
+    <footer><span>UNIVERSAL DOWNLOADER <b>v0.1</b></span><span>Hecho para enlaces autorizados.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
