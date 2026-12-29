@@ -16,9 +16,8 @@ import android.text.InputType
 import android.view.Gravity
 
 class MainActivity : Activity() {
-    private lateinit var root: LinearLayout
     private var webView: WebView? = null
-    private val prefs by lazy { getSharedPreferences("ud_settings", Context.MODE_PRIVATE) }
+    private val prefs by lazy { getSharedPreferences("jd_settings", Context.MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,13 +36,13 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(32, 18, 32, 8)
             addView(TextView(this@MainActivity).apply {
-                text = "Introduce la dirección HTTPS donde está alojado Universal Downloader. La APK es el cliente; el backend debe estar desplegado."
+                text = "JDownloader necesita conectarse a tu servidor HTTPS. Introduce la dirección donde está desplegado el backend."
                 textSize = 14f
             })
             addView(input)
         }
         AlertDialog.Builder(this)
-            .setTitle("Conectar con Universal Downloader")
+            .setTitle("Conectar con JDownloader")
             .setView(content)
             .setCancelable(false)
             .setPositiveButton("Conectar") { _, _ ->
@@ -68,14 +67,14 @@ class MainActivity : Activity() {
     }
 
     private fun openServer(url: String) {
-        root = LinearLayout(this).apply {
+        val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(0xFF0B0D12.toInt())
+            setBackgroundColor(0xFF000000.toInt())
         }
         val bar = TextView(this).apply {
-            text = "UNIVERSAL DOWNLOADER   ·   ⋮"
+            text = "JD   JDownloader   ·   ⋮"
             setTextColor(0xFFFFFFFF.toInt())
-            textSize = 13f
+            textSize = 14f
             gravity = Gravity.CENTER_VERTICAL
             setPadding(18, 14, 18, 14)
             setOnClickListener { showServerSetup() }
