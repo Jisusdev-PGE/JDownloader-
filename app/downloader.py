@@ -84,7 +84,6 @@ async def analyze_url(raw_url: str) -> dict:
             if response.status_code in {405, 501}:
                 await response.aclose()
                 response, final_url = await _request_checked(client, safe_url, "GET")
-                await response.aread(1024)
             if response.status_code >= 400:
                 raise ValueError(f"El servidor respondió HTTP {response.status_code}.")
             filename = _filename_from_headers(final_url, response.headers)
@@ -97,7 +96,7 @@ async def analyze_url(raw_url: str) -> dict:
             options = [{"format": "original", "label": "Archivo original", "available": True}]
             if mime.startswith(AUDIO_MIME_PREFIXES) and shutil.which("ffmpeg"):
                 for fmt in sorted(AUDIO_OUTPUTS):
-                    if fmt not in filename.lower().rsplit(".", 1)[-1:]:
+                    if filename.lower().rsplit(".", 1)[-1] != fmt:
                         options.append({"format": fmt, "label": fmt.upper(), "available": True})
             return {
                 "url": final_url,
