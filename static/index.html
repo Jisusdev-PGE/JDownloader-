@@ -16,26 +16,33 @@
     </header>
 
     <section class="hero">
-      <div class="eyebrow"><span></span> DESCARGAS DIRECTAS · SIMPLES · SEGURAS</div>
+      <div class="eyebrow"><span></span> ARCHIVOS Y ENLACES · SIMPLES · SEGUROS</div>
       <h1>Tu enlace.<br><span>Tu archivo.</span></h1>
-      <p class="subtitle">Analiza enlaces públicos y descarga los archivos que el servidor ofrece realmente.</p>
+      <p class="subtitle">Pega un enlace directo público o selecciona un archivo de tu dispositivo.</p>
       <form id="analyze-form" class="url-form">
         <span class="link-icon">↗</span>
         <input id="url-input" type="url" placeholder="Pega tu enlace aquí..." autocomplete="url" required>
         <button id="analyze-btn" type="submit"><span>Analizar enlace</span><b>→</b></button>
       </form>
-      <p class="microcopy">Solo enlaces HTTP/HTTPS públicos. No se evaden DRM ni restricciones de acceso.</p>
+      <div class="upload-panel">
+        <div class="upload-copy"><strong>¿Ya tienes el archivo?</strong><span>Selecciónalo desde tu celular o computadora.</span></div>
+        <form id="upload-form" class="upload-form">
+          <input id="file-input" type="file" required>
+          <button id="upload-btn" type="submit">Subir archivo <b>↑</b></button>
+        </form>
+      </div>
+      <p class="microcopy">Enlaces HTTP/HTTPS públicos. Límite de subida: 512 MB por archivo. No se evaden DRM ni restricciones de acceso.</p>
     </section>
 
     <section id="results" class="results hidden" aria-live="polite">
-      <div class="section-heading"><div><span class="eyebrow">ANÁLISIS COMPLETADO</span><h2>Recurso detectado</h2></div><span class="detected-tag">● Disponible</span></div>
+      <div class="section-heading"><div><span class="eyebrow">ARCHIVO LISTO</span><h2>Recurso detectado</h2></div><span class="detected-tag">● Disponible</span></div>
       <div class="file-card">
         <div class="file-icon" id="file-icon">▧</div>
         <div class="file-main"><strong id="file-name">archivo</strong><span id="file-meta">Tipo · tamaño</span><small id="file-host"></small></div>
         <div class="file-size" id="file-size">--</div>
       </div>
       <div class="format-panel">
-        <div class="format-title"><div><span class="eyebrow">OPCIONES REALES</span><h3>Formato de salida</h3></div><span class="format-hint">Sin conversiones ficticias</span></div>
+        <div class="format-title"><div><span class="eyebrow">OPCIONES DISPONIBLES</span><h3>Formato de salida</h3></div><span class="format-hint">Solo formatos compatibles</span></div>
         <div id="format-options" class="format-options"></div>
         <button id="download-btn" class="download-button" disabled>Descargar archivo <span>↓</span></button>
       </div>
@@ -54,7 +61,7 @@
       <div class="section-heading"><div><span class="eyebrow">EN ESTE DISPOSITIVO</span><h2>Actividad reciente</h2></div><button id="clear-history" class="text-button">Limpiar</button></div>
       <div id="history" class="history-list"><div class="empty-history">Tus descargas completadas aparecerán aquí.</div></div>
     </section>
-    <footer><span>UNIVERSAL DOWNLOADER <b>v0.1</b></span><span>Hecho para enlaces autorizados.</span></footer>
+    <footer><span>UNIVERSAL DOWNLOADER <b>v0.2</b></span><span>Hecho para archivos autorizados.</span></footer>
   </main>
   <script src="/static/app.js" defer></script>
 </body>
