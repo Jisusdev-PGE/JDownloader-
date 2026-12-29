@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build JDownloader APK
 
 on:
   push:
@@ -6,10 +6,11 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/android-apk.yml"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -27,10 +28,19 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: gradle assembleDebug
-      - name: Upload APK
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JDownloader-debug.apk
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Universal-Downloader-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: JDownloader-APK
+          path: JDownloader-debug.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Publish direct APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: jdownloader-build-${{ github.run_number }}
+          name: JDownloader build ${{ github.run_number }}
+          files: JDownloader-debug.apk
+          generate_release_notes: true
