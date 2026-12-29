@@ -24,11 +24,25 @@ function hideNotice(){ notice.classList.add("hidden"); }
 function prettyType(type){ return ({video:"Vídeo",audio:"Audio",image:"Imagen",document:"Documento",archive:"Archivo comprimido",other:"Archivo"})[type] || "Archivo"; }
 function showFile(data){
   analyzed = data; selectedFormat = "original";
-  $("file-name").textContent = data.filename;
+  $("file-name").textContent = data.title || data.filename || "Video sin título";
   $("file-meta").textContent = prettyType(data.type) + " · " + data.mime_type;
-  $("file-size").textContent = data.size_label;
+  $("file-size").textContent = data.size_label || "Tamaño desconocido";
   $("file-host").textContent = data.provider || "";
-  $("file-icon").textContent = ({video:"▶",audio:"♫",image:"▧",document:"▤",archive:"▣",other:"◇"})[data.type] || "◇";
+  const video = $("video-preview"), image = $("image-preview"), placeholder = $("media-placeholder");
+  video.pause(); video.removeAttribute("src"); video.load();
+  image.removeAttribute("src");
+  video.classList.add("hidden"); image.classList.add("hidden"); placeholder.classList.remove("hidden");
+  if(data.type === "video" && data.source === "url" && data.url){
+    video.src = data.url;
+    video.classList.remove("hidden"); placeholder.classList.add("hidden");
+    video.onloadedmetadata = () => { try { video.currentTime = Math.min(0.15, video.duration || 0.15); } catch {} };
+    video.onerror = () => { video.classList.add("hidden"); placeholder.classList.remove("hidden"); };
+  } else if(data.type === "image" && data.source === "url" && data.url){
+    image.src = data.url; image.classList.remove("hidden"); placeholder.classList.add("hidden");
+    image.onerror = () => { image.classList.add("hidden"); placeholder.classList.remove("hidden"); };
+  } else {
+    placeholder.textContent = ({video:"▶",audio:"♫",image:"▧",document:"▤",archive:"▣",other:"◇"})[data.type] || "◇";
+  }
   const options = $("format-options"); options.innerHTML = "";
   (data.options || [{format:"original",label:"Archivo original"}]).forEach(option=>{
     const button = document.createElement("button");
