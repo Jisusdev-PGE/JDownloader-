@@ -64,7 +64,8 @@ async def _request_checked(client: httpx.AsyncClient, url: str, method: str = "H
     current = validate_url_syntax(url)
     for _ in range(MAX_REDIRECTS + 1):
         validate_public_host(current)
-        response = await client.request(method, current, follow_redirects=False)
+        request = client.build_request(method, current)
+        response = await client.send(request, stream=True, follow_redirects=False)
         if response.status_code in {301, 302, 303, 307, 308}:
             location = response.headers.get("location")
             await response.aclose()
