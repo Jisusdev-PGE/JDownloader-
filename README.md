@@ -2,6 +2,14 @@
 
 Aplicación web para analizar y descargar recursos mediante enlaces directos y fuentes autorizadas.
 
+## 📱 Descargar APK para Android
+
+[**Descargar Universal Downloader (APK)**](https://github.com/Jisusdev-PGE/JDownloader-/actions/runs/52558943256)
+
+En la página de GitHub Actions, baja hasta **Artifacts** y descarga `Universal-Downloader-debug`. El archivo es una compilación debug y el artefacto tiene fecha de expiración del 12 de enero de 2027.
+
+> La app Android funciona como cliente WebView y necesita conectarse a una instancia del backend desplegada con HTTPS. El APK por sí solo no incluye el servidor.
+
 ## Estado
 
 Primera versión en desarrollo. El MVP prioriza descargas HTTP/HTTPS directas, análisis de metadatos, límites de seguridad y conversiones locales opcionales.
