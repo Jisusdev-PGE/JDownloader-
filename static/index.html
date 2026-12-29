@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0B0D12">
-  <title>Universal Downloader</title>
+  <title>JDownloader</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="/"><span class="brand-mark">U</span><span>Universal <b>Downloader</b></span></a>
+      <a class="brand" href="/"><span class="brand-mark">U</span><span>J<b>Downloader</b></span></a>
       <span class="status-pill"><i></i> Sistema listo</span>
     </header>
 
@@ -36,10 +36,19 @@
 
     <section id="results" class="results hidden" aria-live="polite">
       <div class="section-heading"><div><span class="eyebrow">ARCHIVO LISTO</span><h2>Recurso detectado</h2></div><span class="detected-tag">● Disponible</span></div>
-      <div class="file-card">
-        <div class="file-icon" id="file-icon">▧</div>
-        <div class="file-main"><strong id="file-name">archivo</strong><span id="file-meta">Tipo · tamaño</span><small id="file-host"></small></div>
-        <div class="file-size" id="file-size">--</div>
+      <div class="media-card">
+        <div class="media-thumb" id="media-thumb">
+          <video id="video-preview" class="media-preview hidden" muted playsinline preload="metadata"></video>
+          <img id="image-preview" class="media-preview hidden" alt="Miniatura del archivo">
+          <div id="media-placeholder" class="media-placeholder">▶</div>
+        </div>
+        <div class="media-info">
+          <span class="eyebrow">VISTA PREVIA</span>
+          <strong id="file-name">archivo</strong>
+          <span id="file-meta">Tipo · tamaño</span>
+          <small id="file-host"></small>
+          <span class="file-size" id="file-size">--</span>
+        </div>
       </div>
       <div class="format-panel">
         <div class="format-title"><div><span class="eyebrow">OPCIONES DISPONIBLES</span><h3>Formato de salida</h3></div><span class="format-hint">Solo formatos compatibles</span></div>
