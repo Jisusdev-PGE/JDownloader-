@@ -2,16 +2,21 @@ from __future__ import annotations
 
 import asyncio
 import mimetypes
+import re
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from .schemas import AnalyzeRequest, DownloadRequest
 from .security import UnsafeURLError
-from .downloader import analyze_url, start_download, get_job, cancel_job, cleanup_expired_jobs
+from .downloader import (
+    analyze_url, start_download, get_job, cancel_job, cleanup_expired_jobs,
+    Job, JOBS, TEMP_DIR, MAX_FILE_BYTES, _classify, _human_size,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR.parent / "static"
@@ -28,7 +33,7 @@ async def lifespan(app: FastAPI):
     task.cancel()
 
 
-app = FastAPI(title="Universal Downloader", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Universal Downloader", version="0.2.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -59,6 +64,64 @@ async def download(body: DownloadRequest):
         return {"id": job.id, "status": job.status, "progress": job.progress}
     except (UnsafeURLError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/upload")
+async def upload_file(file: UploadFile = File(...)):
+    """Receive a user-selected file, store it temporarily, and expose it as a download job."""
+    original_name = Path(file.filename or "archivo").name
+    safe_name = re.sub(r"[^A-Za-z0-9._ -]", "_", original_name).strip(" .")[:150] or "archivo"
+    job_id = uuid.uuid4().hex
+    suffix = Path(safe_name).suffix[:12]
+    target = TEMP_DIR / f"{job_id}{suffix}"
+    received = 0
+
+    try:
+        with target.open("wb") as output:
+            while True:
+                chunk = await file.read(64 * 1024)
+                if not chunk:
+                    break
+                received += len(chunk)
+                if received > MAX_FILE_BYTES:
+                    raise HTTPException(
+                        status_code=413,
+                        detail=f"El archivo supera el límite de {MAX_FILE_BYTES // (1024 * 1024)} MB.",
+                    )
+                output.write(chunk)
+
+        if received == 0:
+            raise HTTPException(status_code=400, detail="El archivo está vacío.")
+
+        mime = (file.content_type or mimetypes.guess_type(safe_name)[0] or "application/octet-stream").split(";")[0].lower()
+        job = Job(
+            id=job_id,
+            status="completed",
+            progress=100.0,
+            filename=safe_name,
+            path=str(target),
+        )
+        JOBS[job_id] = job
+        return {
+            "id": job_id,
+            "status": "completed",
+            "progress": 100,
+            "filename": safe_name,
+            "type": _classify(mime),
+            "mime_type": mime,
+            "size_bytes": received,
+            "size_label": _human_size(received),
+            "provider": "Archivo subido",
+            "options": [{"format": "original", "label": "Archivo original", "available": True}],
+        }
+    except HTTPException:
+        target.unlink(missing_ok=True)
+        raise
+    except OSError:
+        target.unlink(missing_ok=True)
+        raise HTTPException(status_code=500, detail="No se pudo guardar el archivo temporalmente.")
+    finally:
+        await file.close()
 
 
 @app.get("/api/jobs/{job_id}")
